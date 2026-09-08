@@ -28,6 +28,7 @@ extern "C"
     int EVENT_KEYUP = 1;
     int EVENT_MOUSEBUTTONDOWN = 2;
     int EVENT_MOUSEBUTTONUP = 3;
+    int EVENT_CHARINPUT = 4;
 
     VAR(GLFW_RESIZABLE);
     VAR(GLFW_VISIBLE);

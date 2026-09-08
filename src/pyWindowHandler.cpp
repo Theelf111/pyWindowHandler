@@ -42,7 +42,7 @@ struct Event
 {
     void* window;
     int type = -1;
-    int key = 0;
+    unsigned key = 0;
     int mods = 0;
 };
 
@@ -84,6 +84,11 @@ void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
     }
 }
 
+void charCallback(GLFWwindow* window, unsigned codepoint)
+{
+    events.push_back(Event{window, EVENT_CHARINPUT, codepoint, 0});
+}
+
 extern "C"
 GLFWwindow* createWindow(int width, int height, char* title)
 {
@@ -102,6 +107,7 @@ GLFWwindow* createWindow(int width, int height, char* title)
     glfwSetWindowSizeCallback(window, windowSizeCallback);
     glfwSetKeyCallback(window, keyCallback);
     glfwSetMouseButtonCallback(window, mouseButtonCallback);
+    glfwSetCharCallback(window, charCallback);
 
     windowsInfo[window] = WindowInfo {width, height};
 

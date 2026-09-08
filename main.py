@@ -8,7 +8,7 @@ class Event(ctypes.Structure):
     _fields_ = [
         ("window", ctypes.c_void_p),
         ("type", ctypes.c_int),
-        ("key", ctypes.c_int),
+        ("key", ctypes.c_uint),
         ("mods", ctypes.c_int)
     ]
 
@@ -79,7 +79,8 @@ constants = [
     "EVENT_KEYDOWN",
     "EVENT_KEYUP",
     "EVENT_MOUSEBUTTONDOWN",
-    "EVENT_MOUSEBUTTONUP"
+    "EVENT_MOUSEBUTTONUP",
+    "EVENT_CHARINPUT"
 ]
 
 glfwConstants = [
