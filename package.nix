@@ -71,7 +71,7 @@
     });
 in
   buildPythonPackage (final: {
-    pname = "py-window-handler";
+    pname = moduleName;
     version = "0.1";
 
     src = builtins.path {
